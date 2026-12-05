@@ -11,6 +11,9 @@ use test_case::test_case;
 #[test_case(vec![1, 2, 3], vec![1.0, 2.0, 3.0], Into::into)]
 #[test_case(None::<u32>, None, |x| x - 1)]
 #[test_case(Some(1), Some(0), |x| x - 1)]
+#[test_case([], [], |x: i32| x * 2)]
+#[test_case([Some(3), None], [Some(4), None], |x| x.fmap(|x| x + 1))]
+#[test_case([None, None, Some(3)], [(); 3], |_| ())]
 fn test_fmap_pure_fn<U, A: Functor>(original: A, expected: A::Structure<U>, f: fn(A::Item) -> U)
 where
     A::Structure<U>: Debug + PartialEq,

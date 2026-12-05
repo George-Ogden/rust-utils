@@ -32,6 +32,16 @@ impl<T> Functor for Option<T> {
     }
 }
 
+impl<T, const N: usize> Functor for [T; N] {
+    type Item = T;
+    type Structure<X> = [X; N];
+
+    #[inline]
+    fn fmap<U, F: FnMut(T) -> U>(self, f: F) -> Self::Structure<U> {
+        self.map(f)
+    }
+}
+
 #[cfg(test)]
 #[path = "fmap_test.rs"]
 mod test;
