@@ -17,29 +17,34 @@ pub trait Functor<T, U>: IsSameType<Self::Structure<T>> {
     fn fmap<F: FnMut(T) -> U>(self, f: F) -> Self::Structure<U>;
 }
 
-impl<T, U> Functor<T, U> for Vec<T> {
-    type Structure<X> = Vec<X>;
-
-    #[inline]
-    fn fmap<F: FnMut(T) -> U>(self, f: F) -> Vec<U> {
-        self.into_map(f).collect()
-    }
+pub trait GenericStructure: IsSameType<Self::GenericStructure<Self::GenericItem>> {
+    type GenericItem;
+    type GenericStructure<X>;
 }
 
-impl<T: Ord, U: Ord> Functor<T, U> for BTreeSet<T> {
-    type Structure<X> = BTreeSet<X>;
-
-    #[inline]
-    fn fmap<F: FnMut(T) -> U>(self, f: F) -> BTreeSet<U> {
-        self.into_map(f).collect()
-    }
+impl<T> GenericStructure for Vec<T> {
+    type GenericItem = T;
+    type GenericStructure<X> = Vec<X>;
 }
 
-impl<T: Hash + Eq, U: Hash + Eq, S: BuildHasher + Default> Functor<T, U> for HashSet<T, S> {
-    type Structure<X> = HashSet<X, S>;
+impl<T: Ord> GenericStructure for BTreeSet<T> {
+    type GenericItem = T;
+    type GenericStructure<X> = BTreeSet<X>;
+}
+
+impl<T: Hash + Eq, S: BuildHasher> GenericStructure for HashSet<T, S> {
+    type GenericItem = T;
+    type GenericStructure<X> = HashSet<X, S>;
+}
+
+impl<S: GenericStructure + IntoIterator<Item = S::GenericItem>, U> Functor<S::GenericItem, U> for S
+where
+    S::GenericStructure<U>: FromIterator<U>,
+{
+    type Structure<X> = S::GenericStructure<X>;
 
     #[inline]
-    fn fmap<F: FnMut(T) -> U>(self, f: F) -> HashSet<U, S> {
+    fn fmap<F: FnMut(S::Item) -> U>(self, f: F) -> Self::Structure<U> {
         self.into_map(f).collect()
     }
 }
