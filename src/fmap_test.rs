@@ -18,6 +18,7 @@ use test_case::test_case;
 #[test_case(BTreeSet::from_iter([1, 2, 3]), BTreeSet::from_iter([0, 1]), |x| x / 2)]
 #[test_case(HashSet::<_>::from_iter([1, 2, 3]), HashSet::from_iter([2, 4, 6]), |x| x * 2)]
 #[test_case(HashSet::<_>::from_iter([1, 2, 3]), HashSet::from_iter([0, 1]), |x| x / 2)]
+#[test_case(fxhash::FxHashSet:: <_> ::from_iter([1, 2, 3]), HashSet::from_iter([0, 1]), |x| x / 2)]
 fn test_fmap_pure_fn<T, U, A: Functor<T, U, Structure<U>: Debug + PartialEq>>(
     original: A,
     expected: A::Structure<U>,
