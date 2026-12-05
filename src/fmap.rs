@@ -1,4 +1,7 @@
-use std::collections::BTreeSet;
+use std::{
+    collections::{BTreeSet, HashSet},
+    hash::{BuildHasher, Hash},
+};
 
 use crate::into_map::IntoMap;
 
@@ -27,6 +30,15 @@ impl<T: Ord, U: Ord> Functor<T, U> for BTreeSet<T> {
 
     #[inline]
     fn fmap<F: FnMut(T) -> U>(self, f: F) -> BTreeSet<U> {
+        self.into_map(f).collect()
+    }
+}
+
+impl<T: Hash + Eq, U: Hash + Eq, S: BuildHasher + Default> Functor<T, U> for HashSet<T, S> {
+    type Structure<X> = HashSet<X, S>;
+
+    #[inline]
+    fn fmap<F: FnMut(T) -> U>(self, f: F) -> HashSet<U, S> {
         self.into_map(f).collect()
     }
 }
