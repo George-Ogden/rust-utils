@@ -181,12 +181,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "91622ff5e7162018101f2fea40d6ebf4a78bbe5a49736a2020649edf9693679e"
 
 [[package]]
-name = "fmap"
-version = "0.8.3"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "8dae6c044bf7b12bae1e38b02f8baa579631375f0568376d66c0dce7b169c4ec"
-
-[[package]]
 name = "getrandom"
 version = "0.4.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -500,7 +494,6 @@ dependencies = [
  "anyhow",
  "clap",
  "derive_more",
- "fmap",
  "is_close",
  "itertools",
  "num-traits",

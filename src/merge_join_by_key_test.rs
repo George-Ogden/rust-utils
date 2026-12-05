@@ -1,7 +1,7 @@
 #![expect(clippy::needless_pass_by_value)]
 
 use super::*;
-use fmap::Functor;
+use crate::fmap::Functor;
 use itertools::{
     EitherOrBoth::{self, Both, Left, Right},
     Itertools,
