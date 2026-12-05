@@ -13,6 +13,7 @@ pub trait Functor<T, U>: IsSameType<Self::Structure<T>> {
     type Structure<X>;
 
     #[must_use]
+    /// Convert a structure to an equivalent structure with a different type.
     fn fmap<F: FnMut(T) -> U>(self, f: F) -> Self::Structure<U>;
 }
 
