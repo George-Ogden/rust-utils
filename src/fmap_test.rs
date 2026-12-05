@@ -26,3 +26,14 @@ fn test_fmap_pure_fn<T, U, A: Functor<T, U, Structure<U>: Debug + PartialEq>>(
 ) {
     assert_eq!(original.fmap(f), expected);
 }
+
+#[test]
+fn test_mutable_fmap_fn() {
+    let mut c = 0;
+    let v = vec![0, 10, 11];
+    let f = move |x| {
+        c += 1;
+        x + c
+    };
+    assert_eq!(v.fmap(f), vec![1, 12, 14]);
+}
