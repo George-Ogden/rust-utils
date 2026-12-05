@@ -14,7 +14,9 @@ use test_case::test_case;
 #[test_case([], [], |x: i32| x * 2)]
 #[test_case([Some(3), None], [Some(4), None], |x| x.fmap(|x| x + 1))]
 #[test_case([None, None, Some(3)], [(); 3], |_| ())]
-fn test_fmap_pure_fn<U, A: Functor>(original: A, expected: A::Structure<U>, f: fn(A::Item) -> U)
+#[test_case(BTreeSet::from_iter([1, 2, 3]), BTreeSet::from_iter([2, 4, 6]), |x| x * 2)]
+#[test_case(BTreeSet::from_iter([1, 2, 3]), BTreeSet::from_iter([0, 1]), |x| x / 2)]
+fn test_fmap_pure_fn<T, U, A: Functor<T, U>>(original: A, expected: A::Structure<U>, f: fn(T) -> U)
 where
     A::Structure<U>: Debug + PartialEq,
 {

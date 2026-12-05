@@ -1,43 +1,50 @@
+use std::collections::BTreeSet;
+
 use crate::into_map::IntoMap;
 
 pub trait IsSameType<T> {}
 
 impl<T> IsSameType<T> for T {}
 
-pub trait Functor: IsSameType<Self::Structure<Self::Item>> {
-    type Item;
+pub trait Functor<T, U>: IsSameType<Self::Structure<T>> {
     type Structure<X>;
 
     #[must_use]
-    fn fmap<U, F: FnMut(Self::Item) -> U>(self, f: F) -> Self::Structure<U>;
+    fn fmap<F: FnMut(T) -> U>(self, f: F) -> Self::Structure<U>;
 }
 
-impl<T> Functor for Vec<T> {
-    type Item = T;
+impl<T, U> Functor<T, U> for Vec<T> {
     type Structure<X> = Vec<X>;
 
     #[inline]
-    fn fmap<U, F: FnMut(T) -> U>(self, f: F) -> Self::Structure<U> {
+    fn fmap<F: FnMut(T) -> U>(self, f: F) -> Vec<U> {
         self.into_map(f).collect()
     }
 }
 
-impl<T> Functor for Option<T> {
-    type Item = T;
+impl<T: Ord, U: Ord> Functor<T, U> for BTreeSet<T> {
+    type Structure<X> = BTreeSet<X>;
+
+    #[inline]
+    fn fmap<F: FnMut(T) -> U>(self, f: F) -> BTreeSet<U> {
+        self.into_map(f).collect()
+    }
+}
+
+impl<T, U> Functor<T, U> for Option<T> {
     type Structure<X> = Option<X>;
 
     #[inline]
-    fn fmap<U, F: FnMut(T) -> U>(self, f: F) -> Self::Structure<U> {
+    fn fmap<F: FnMut(T) -> U>(self, f: F) -> Option<U> {
         self.map(f)
     }
 }
 
-impl<T, const N: usize> Functor for [T; N] {
-    type Item = T;
+impl<T, U, const N: usize> Functor<T, U> for [T; N] {
     type Structure<X> = [X; N];
 
     #[inline]
-    fn fmap<U, F: FnMut(T) -> U>(self, f: F) -> Self::Structure<U> {
+    fn fmap<F: FnMut(T) -> U>(self, f: F) -> [U; N] {
         self.map(f)
     }
 }
