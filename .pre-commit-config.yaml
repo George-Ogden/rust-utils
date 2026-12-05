@@ -35,19 +35,19 @@ repos:
         args: [--assume-in-merge]
 
   - repo: https://github.com/rbubley/mirrors-prettier/
-    rev: v3.10.1
+    rev: v3.10.2
     hooks:
       - id: prettier
         exclude: \.snap$
 
   - repo: https://github.com/scop/pre-commit-shfmt/
-    rev: v3.14.1-1
+    rev: v3.15.0-1
     hooks:
       - id: shfmt
         stages: [pre-commit]
 
   - repo: https://github.com/koalaman/shellcheck-precommit/
-    rev: v0.11.0
+    rev: v0.12.0
     hooks:
       - id: shellcheck
         args: [--severity=warning]
@@ -87,7 +87,7 @@ repos:
         args: [--all-features, --all-targets, --workspace]
 
   - repo: https://github.com/tombi-toml/tombi-pre-commit/
-    rev: v1.11.3
+    rev: v1.11.4
     hooks:
       - id: tombi-format
         alias: tombi
@@ -119,7 +119,7 @@ repos:
         additional_dependencies: ["cli:cargo-shear"]
 
   - repo: https://github.com/semgrep/pre-commit/
-    rev: v1.186.0
+    rev: v1.188.0
     hooks:
       - id: semgrep
         require_serial: true
@@ -152,7 +152,7 @@ repos:
             (?<![a-zà-öø-ÿ])[a-zà-öø-ÿ'`]+|[A-ZÀ-ÖØ-Þ][a-zà-öø-ÿ'`]*|[a-zà-öø-ÿ]+'[a-zà-öø-ÿ]*|[a-zà-öø-ÿ]+(?=[_-])|[a-zà-öø-ÿ]+(?=[A-ZÀ-ÖØ-Þ])|\d+
 
   - repo: https://github.com/George-Ogden/pre-commit-hooks/
-    rev: v5.1.0
+    rev: v5.1.1
     hooks:
       - id: dbg-check
       - id: todo-check
