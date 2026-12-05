@@ -1,0 +1,17 @@
+#![expect(clippy::needless_pass_by_value)]
+use std::convert;
+use std::fmt::Debug;
+
+use super::*;
+use pretty_assertions::assert_eq;
+use test_case::test_case;
+
+#[test_case(Vec::<usize>::new(), Vec::new(), |x| x + 1)]
+#[test_case(vec![()], vec![()], convert::identity)]
+#[test_case(vec![1, 2, 3], vec![1.0, 2.0, 3.0], Into::into)]
+fn test_fmap_pure_fn<U, A: Functor>(original: A, expected: A::Structure<U>, f: fn(A::Item) -> U)
+where
+    A::Structure<U>: Debug + PartialEq,
+{
+    assert_eq!(original.fmap(f), expected);
+}
