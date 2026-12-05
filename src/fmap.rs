@@ -5,6 +5,7 @@ use std::{
 
 use crate::into_map::IntoMap;
 
+#[doc(hidden)]
 pub trait IsSameType<T> {}
 
 impl<T> IsSameType<T> for T {}
@@ -17,6 +18,7 @@ pub trait Functor<T, U>: IsSameType<Self::Structure<T>> {
     fn fmap<F: FnMut(T) -> U>(self, f: F) -> Self::Structure<U>;
 }
 
+#[doc(hidden)]
 pub trait GenericStructure: IsSameType<Self::GenericStructure<Self::GenericItem>> {
     type GenericItem;
     type GenericStructure<X>;
