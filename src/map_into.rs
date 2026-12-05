@@ -3,7 +3,7 @@ use std::{
     hash::Hash,
 };
 
-use fmap::Functor;
+use crate::fmap::Functor;
 
 pub trait MapInto<T> {
     type Container<X>;

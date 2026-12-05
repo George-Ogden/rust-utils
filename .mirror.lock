@@ -1,5 +1,5 @@
 # DANGER: EDIT AT YOUR OWN RISK. Track this file in version control so that others can sync files correctly.
-- commit: 52ec628ed0e84871d56b78a32352f140dec3a75e
+- commit: e808e670b2fb2602a7662866a030dd4cf56dad78
   files:
   - .cargo/toolfmt.toml
   - .github/release.yaml

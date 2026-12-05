@@ -1,5 +1,6 @@
+use crate::fmap::Functor;
+
 use super::*;
-use fmap::Functor;
 use itertools::Itertools;
 use pretty_assertions::assert_eq;
 
